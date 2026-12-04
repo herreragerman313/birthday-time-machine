@@ -19,8 +19,8 @@ $flashMsg = flash();
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Lobster&family=Monoton&family=Righteous&family=VT323&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
-  <link rel="stylesheet" href="assets/css/themes.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=<?= @filemtime(__DIR__ . "/../assets/css/style.css") ?: 1 ?>">
+  <link rel="stylesheet" href="assets/css/themes.css?v=<?= @filemtime(__DIR__ . "/../assets/css/themes.css") ?: 1 ?>">
   <?php if (!empty($extraStyles)) foreach ($extraStyles as $href): ?>
   <link rel="stylesheet" href="<?= e($href) ?>">
   <?php endforeach; ?>

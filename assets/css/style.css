@@ -159,6 +159,7 @@ input[type=date], input[type=text], input[type=email], input[type=password], inp
 .same-year ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
 .timeline li { display: grid; grid-template-columns: 64px 1fr; gap: 0.7rem; }
+.timeline li.loading { display: block; }
 .tl-year { font-family: var(--font-head); font-weight: 700; color: var(--accent); }
 .twins { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
 .twins li { display: grid; background: rgba(255, 255, 255, 0.05); border-radius: 10px; padding: 0.6rem 0.9rem; }

@@ -156,29 +156,71 @@
 
   function filename() { return `birthday-time-machine-${D.date}.png`; }
 
-  document.getElementById('download-card').addEventListener('click', function () {
+  // Keep a ready made PNG of the card so the buttons can use it right away.
+  // Phones only allow downloads and the share sheet straight from a tap, with no waiting.
+  let cardBlob = null;
+  let cardUrl = null;
+  const isPhone = window.matchMedia('(pointer: coarse)').matches;
+
+  // An <img> copy of the card sits in front of the canvas so people can press and hold it to save on a phone
+  const img = document.createElement('img');
+  img.className = canvas.className;
+  img.alt = 'Your birthday share card';
+  canvas.after(img);
+  canvas.style.display = 'none';
+
+  function render() {
     draw();
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      cardBlob = blob;
+      if (cardUrl) URL.revokeObjectURL(cardUrl);
+      cardUrl = URL.createObjectURL(blob);
+      img.src = cardUrl;
+    }, 'image/png');
+  }
+
+  function cardFile() { return new File([cardBlob], filename(), { type: 'image/png' }); }
+  function canShareFile() {
+    try { return !!(cardBlob && navigator.canShare && navigator.share && navigator.canShare({ files: [cardFile()] })); }
+    catch (e) { return false; }
+  }
+  function shareCard() {
+    return navigator.share({ files: [cardFile()], title: 'My Birthday Time Machine', text: 'Look what the world was like when I was born!' });
+  }
+
+  const downloadBtn = document.getElementById('download-card');
+  const shareBtn = document.getElementById('share-card');
+  const tip = document.createElement('p');
+  tip.className = 'small card-tip';
+  tip.hidden = true;
+  downloadBtn.parentNode.insertBefore(tip, shareBtn.nextSibling);
+
+  downloadBtn.addEventListener('click', function () {
+    if (!cardBlob) { render(); return; }
+    // On phones the share sheet has "Save Image" (iPhone) and "Download" (Android)
+    if (isPhone && canShareFile()) { shareCard().catch(() => {}); return; }
     const a = document.createElement('a');
+    a.href = cardUrl;
     a.download = filename();
-    a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    if (isPhone) {
+      tip.hidden = false;
+      tip.textContent = 'If nothing downloaded, press and hold the card and choose Save Image.';
+    }
   });
 
-  // Phones: use the built in share sheet when it supports files
-  const shareBtn = document.getElementById('share-card');
-  if (navigator.canShare && navigator.share) {
+  if (navigator.share && navigator.canShare) {
     shareBtn.hidden = false;
     shareBtn.addEventListener('click', function () {
-      draw();
-      canvas.toBlob(function (blob) {
-        const file = new File([blob], filename(), { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: 'My Birthday Time Machine', text: 'Look what the world was like when I was born!' }).catch(() => {});
-        }
-      });
+      if (canShareFile()) { shareCard().catch(() => {}); return; }
+      tip.hidden = false;
+      tip.textContent = 'Your browser cannot share images. Use Download Card, or press and hold the card to save it.';
     });
   }
 
-  window.BTMCard = { draw };
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(draw, 300));
+  window.BTMCard = { draw: render };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(render, 300));
 })();

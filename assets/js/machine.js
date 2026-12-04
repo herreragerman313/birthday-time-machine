@@ -209,7 +209,7 @@
     .then((a) => {
       const box = document.getElementById('apod');
       if (!a.available) {
-        box.innerHTML = `<p class="tile-label">NASA's space photo from your birthday</p><p class="tile-main">🔭 Not available</p><p class="tile-sub">${esc(a.reason || '')}</p>`;
+        box.innerHTML = `<p class="tile-label">NASA's space photo from your birthday</p><p class="tile-main">🔭 Not available</p><p class="tile-sub">${esc(a.reason || '')}</p>${a.page ? `<p><a href="${esc(a.page)}" target="_blank" rel="noopener">See NASA's photo for that day</a></p>` : ''}`;
         return;
       }
       const img = a.media_type === 'image' ? a.url : (a.thumb || null);

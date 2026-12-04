@@ -8,7 +8,7 @@
     Prices in between data years are estimates.
   </p>
 </footer>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/app.js?v=<?= @filemtime(__DIR__ . "/../assets/js/app.js") ?: 1 ?>"></script>
 <?php if (!empty($extraScripts)) foreach ($extraScripts as $s): ?>
 <script src="<?= e($s) ?>?v=<?= @filemtime(__DIR__ . "/../" . $s) ?: 1 ?>"></script>
 <?php endforeach; ?>

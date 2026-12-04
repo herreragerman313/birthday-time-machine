@@ -9,7 +9,7 @@ Enter your birthday and travel back in time. The site shows the biggest song and
 - **Backend:** PHP 8 with PDO (prepared statements)
 - **Database:** MySQL / MariaDB
 - **APIs:** Wikipedia "On This Day", NASA APOD (called from PHP and cached in MySQL)
-- **Hosting:** AWS Lightsail (Ubuntu, Apache), Let's Encrypt SSL
+- **Hosting:** 2 AWS Lightsail servers (Ubuntu, Apache) behind a Lightsail load balancer with an AWS SSL certificate. Live at https://birthdaytimemachine.online
 
 ## Features
 - Time travel intro animation with a whoosh sound (made with the Web Audio API, no audio files)

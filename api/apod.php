@@ -25,7 +25,12 @@ if ($cached) {
 $url = 'https://api.nasa.gov/planetary/apod?thumbs=true&date=' . urlencode($date) . '&api_key=' . urlencode(NASA_API_KEY);
 $data = http_get_json($url, 10);
 if (!$data || empty($data['url'])) {
-    json_out(['available' => false, 'reason' => 'NASA\'s photo service is busy right now. Refresh to try again.'], 200);
+    // NASA's API is down, but their regular photo page for that day usually still works, so link to it
+    json_out([
+        'available' => false,
+        'reason'    => 'NASA\'s photo service is not answering right now, but you can still see that day\'s photo on NASA\'s site.',
+        'page'      => 'https://apod.nasa.gov/apod/ap' . date('ymd', strtotime($date)) . '.html',
+    ], 200);
 }
 
 $explanation = $data['explanation'] ?? '';
